@@ -952,8 +952,9 @@ td:last-child{grid-column:2;grid-row:1;text-align:right}td:nth-child(n+2):nth-ch
 .voiceNote .ic{color:var(--old);margin-right:.55em}
 .welcome .about .voiceNote{font-size:.92em;line-height:1.35;margin-top:1.15em}
 #narrator{position:absolute;left:50%;bottom:calc(100% + 9px);transform:translateX(-50%);display:flex;align-items:center;gap:.85em;width:max-content;max-width:min(calc(100% - 2 * var(--edge)),64em);padding:.5em .95em .5em .8em;border:1px solid var(--line);border-radius:10px;background:rgba(3,24,23,.93);font-size:clamp(14px,1.08vw,18px);line-height:1.34;z-index:8}
-#narrator p{color:var(--white);min-width:18ch;text-wrap:balance}
-#narrator small{flex:none;font:400 .72em/1.3 var(--mono);color:var(--dim);white-space:nowrap;padding-left:1.3em;border-left:1px solid var(--line)}
+#narrator{transition:opacity .22s}
+#narrator.empty{opacity:0}
+#narrator p{color:var(--white);text-wrap:balance}
 #narrator [data-sound]{display:none;flex:none;width:2.3em;height:2.3em;color:var(--mint)}
 [data-sound].off{color:var(--old)}
 .voiceBars{flex:none;display:flex;align-items:center;gap:3px;height:1.5em}
@@ -967,7 +968,8 @@ body.still #stage{transition:none}
  .nav [data-sound]{display:none}
  #narrator{width:auto;left:var(--edge);right:var(--edge);transform:none;max-width:none;gap:.7em;font-size:.9em;padding:.5em .4em .5em .75em}
  #narrator p{flex:1;min-width:0;text-wrap:pretty}
- #narrator small{display:none}
+ #narrator.empty{opacity:1}
+ #narrator.empty p{visibility:hidden}
  #narrator [data-sound]{display:inline-flex}
  .welcome .about .voiceNote{order:5;justify-content:center;margin-top:.7em;font-size:.86em}
  .welcome .cvStack{height:clamp(148px,min(27.6vh,59.7vw),314px);width:clamp(104.7px,min(19.52vh,42.2vw),222px)}
@@ -989,7 +991,7 @@ body.still #stage{transition:none}
 <h1 id="t1">I’m <span>Andrii<br>Yevenko, MD.</span></h1>
 <p>I started as an emergency physician in Kyiv. For over seven years in US healthtech I’ve turned what clinical teams and customers need into rules that run in production, and I’ve checked AI output against its source.</p>
 <div class="actions"><button class="primary" id="start"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#iplay"/></svg> Play 90s tour</button><button class="outlined" data-go="1">My experience <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#iarrow"/></svg></button></div>
-<p class="voiceNote"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#isound"/></svg>Narrated by an AI clone of my own voice</p>
+<p class="voiceNote"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#isound"/></svg>With sound</p>
 <div class="welcomeLinks"><button data-modal="resume"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#idoc"/></svg> View CV</button><a data-cv="light"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#idownload"/></svg> PDF</a><a href="https://www.linkedin.com/in/andrii-yevenko/" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#iexternal"/></svg></a></div>
 </div>
 <div class="paper">
@@ -1176,7 +1178,7 @@ body.still #stage{transition:none}
 </main>
 <footer class="bottom">
 <div id="progress"><div></div></div>
-<div id="narrator" hidden><span class="voiceBars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><p id="caption" aria-hidden="true"></p><small>AI clone of my own voice</small><button data-sound></button></div>
+<div id="narrator" hidden><span class="voiceBars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><p id="caption" aria-hidden="true"></p><button data-sound></button></div>
 <div class="measure bar">
 <button id="jump" data-modal="menu" aria-label="Contents" title="Contents (M)"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#imenu"/></svg><span id="counter">01 / 09</span><span id="current">The case</span></button>
 <div id="dots" aria-label="Slide navigation" role="group"></div>
@@ -2071,7 +2073,10 @@ function drawTour(now){
  }
  let k=captionNow<0||TOUR.cap[captionNow][0]>T?-1:captionNow;
  while(k+1<TOUR.cap.length&&TOUR.cap[k+1][0]<=T)k++;
- if(k!==captionNow){captionNow=k;$('caption').textContent=k<0?'':TOUR.cap[k][1]}
+ if(k!==captionNow){
+  // between two slides nobody speaks: the strip fades out with its last words
+  const text=k<0?'':TOUR.cap[k][1];captionNow=k;$('narrator').classList.toggle('empty',!text);if(text)$('caption').textContent=text
+ }
  const level=voice.sound?+TOUR.env[Math.floor(T*10)]||0:0;
  if(level!==levelNow){levelNow=level;$('narrator').style.setProperty('--level',level/9)}
 }
@@ -2132,7 +2137,7 @@ function fitStrip(){
 }
 function narratorUI(){
  const shown=auto||paused,box=$('narrator');
- if(shown&&box.hidden){box.hidden=false;textSize=parseFloat(getComputedStyle(document.body).fontSize);fitStrip()}
+ if(shown&&box.hidden){box.hidden=false;box.classList.add('empty');textSize=parseFloat(getComputedStyle(document.body).fontSize);fitStrip()}
  if(!shown&&!box.hidden){box.hidden=true;document.body.classList.remove('tight');captionNow=-1;$('caption').textContent=''}
  box.classList.toggle('paused',paused)
 }
