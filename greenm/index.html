@@ -986,16 +986,26 @@ body.still #stage{transition:none}
 .newCase .pack{margin-top:1.5em;padding-top:.95em}
 .newCase .metaRow{margin:.85em 0 .5em;color:var(--dim);font-weight:400}
 .noteTabs button,.catModes button{flex:auto}
-#noteText{font-family:YDisplay,YCyr,Georgia,serif;font-weight:400;font-size:clamp(20px,1.62vw,31px);line-height:1.5;letter-spacing:-.008em;border-left:2px solid var(--old);background:linear-gradient(90deg,#92692820,transparent);padding:.5em .6em .56em .95em;min-height:4.05em;display:flow-root}
+#noteText{font-family:YDisplay,YCyr,Georgia,serif;font-weight:400;font-size:clamp(20px,min(1.62vw,2.7vh),31px);line-height:1.5;letter-spacing:-.008em;border-left:2px solid var(--old);background:linear-gradient(90deg,#92692820,transparent);padding:.5em .6em .56em .95em;min-height:4.05em;display:flow-root}
 #noteText mark{color:inherit;border-radius:4px;padding:.06em .2em .1em;margin:0 -.06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 #noteText mark.yes{background:#1b7a62b8;box-shadow:inset 0 -2px 0 #83ebca}
 #noteText mark.no{background:#46508fa8;box-shadow:inset 0 -2px 0 #9cb2ed}
 #noteText mark.hit{animation:hit 1.1s ease-out}
 @keyframes hit{0%,55%{outline:2px solid #ffe9b0;outline-offset:3px}100%{outline:2px solid transparent;outline-offset:3px}}
-.factGrid{display:grid;grid-template-columns:1fr 1fr;gap:0 2.1em;margin-top:.75em}
-.fact{display:flex;justify-content:space-between;align-items:center;gap:.8em;border-bottom:1px solid var(--line);padding:.4em 0;font-size:.93em;font-weight:400;text-align:left;line-height:1.3;min-height:2.1em}
-.fact b{font-weight:500}.fact.yes b{color:var(--mint)}.fact.no b{color:#b4c5f6}.fact.none{color:var(--dim)}.fact.none b{font-weight:400;color:var(--dim)}
-.fact.on{border-color:var(--mint)}
+.fhirPair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.42fr);gap:1.35em;margin-top:.75em;min-height:15.2em}
+.resList{display:flex;flex-direction:column;min-width:0}
+.res{display:grid;grid-template-columns:1fr auto;gap:0 .8em;align-items:baseline;text-align:left;border-bottom:1px solid var(--line);padding:.29em .6em .34em;line-height:1.27;font-weight:400;font-size:.95em}
+.res small{grid-column:1/-1;font:400 .74em/1.35 var(--mono);color:var(--dim)}.res b{font-weight:500;font-size:.94em}
+.res.yes b{color:var(--mint)}.res.no b{color:#b4c5f6}
+.res[aria-pressed=true]{background:linear-gradient(105deg,#13483eda,#09352eda);border-radius:7px;border-color:transparent;box-shadow:inset 0 0 0 1px #4c8e7d}
+.res[aria-pressed=true] small{color:var(--mint)}
+.notStated{font-size:.8em;line-height:1.38;color:var(--dim);padding:.6em .6em 0}
+.jsonFile{display:flex;flex-direction:column;min-width:0;border:1px solid #416b60;border-radius:9px;background:#041d1bed;overflow:hidden}
+.fileTab{display:flex;align-items:center;gap:.55em;padding:.42em .8em;border-bottom:1px solid var(--line);font:400 .78em var(--mono);color:var(--sub);background:#0a3732a8}
+.fileTab>.ic{color:var(--old)}.fileTab a{margin-left:auto;gap:.4em;color:var(--mint);font-weight:400}.fileTab .ic{width:1.15em;height:1.15em}
+.jsonFile pre{flex:1 1 0;min-height:0;margin:0;padding:.6em 0 .6em .9em;overflow:auto;font:400 clamp(10.5px,.79vw,14.5px)/1.5 var(--mono);font-variant-ligatures:none;color:#7fa99c;scrollbar-width:thin;scrollbar-color:#418878 transparent;-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent 99%);mask-image:linear-gradient(90deg,#000 86%,transparent 99%)}
+.jsonFile .ln{display:block;width:max-content;min-width:100%;white-space:pre}.jsonFile .ln.key{background:#1d6a5a8c;box-shadow:-.9em 0 0 #1d6a5a8c,inset 2px 0 0 var(--mint)}
+.jsonFile i{font-style:normal;color:#a9d8cb}.jsonFile pre b{font-weight:400;color:#f3d5a2}
 .noteCard{display:flex;align-items:center;gap:1em;margin-top:1em;min-height:4.6em}
 .cardHex{width:2.75em;height:3.05em;flex:none;display:flex;align-items:center;justify-content:center;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:#115043;color:var(--mint)}
 .cardHex .ic{width:1.45em;height:1.45em}
@@ -1028,12 +1038,13 @@ body.still #stage{transition:none}
 .fine .state{color:var(--mint)}.wrong .state{color:#ff9d86}.person .state{color:var(--old)}
 .catDetail{border-top:1px solid var(--line);padding-top:.6em;font-size:.96em;min-height:2.2em}
 #sk .metaRow{margin:.15em 0 0;font-size:.8em}
+@media(min-width:951px) and (min-height:791px){#sp .sideDemo{font-size:min(1em,2.06vh)}.jsonFile pre{font-size:clamp(10.5px,min(.79vw,1.36vh),14.5px)}}
 @media(min-width:951px) and (max-height:790px){
  .newCase h2{font-size:clamp(30px,min(3.3vw,6vh),50px)}
  .sideInfo>p{font-size:1.02em;margin-top:.85em}.sideInfo .evidence{margin-top:1em;font-size:.96em}
  .newCase .pack{margin-top:.95em;padding-top:.7em}
  #noteText{font-size:clamp(18px,min(1.55vw,3vh),25px);min-height:3.8em;line-height:1.44}
- .fact{padding:.24em 0;min-height:1.9em}.noteCard{margin-top:.65em;min-height:4.1em}
+ .res{padding:.22em .55em .26em}.fhirPair{margin-top:.6em}.notStated{padding-top:.4em}.fhirPair{min-height:13.2em}.jsonFile pre{line-height:1.42;padding-top:.4em}.noteCard{margin-top:.55em;min-height:3.9em}
  .benchRow{padding:.48em .8em}.readerDetail{min-height:10.4em;margin-top:.45em;padding-top:.7em}
  .catRow{padding:.2em .8em}.limitRow{margin:.45em 0 .1em}.catDetail{padding-top:.42em}
 }
@@ -1042,7 +1053,7 @@ body.still #stage{transition:none}
  .lines small{font-size:.68em;line-height:1.2}.catRow{padding:.1em .7em}
 }
 @media(max-width:1100px){
- .newCase{grid-template-columns:37% 59%}.benchHead,.benchRow{gap:.6em}.factGrid{gap:0 1.2em}
+ .newCase{grid-template-columns:37% 59%}.benchHead,.benchRow{gap:.6em}.fhirPair{gap:.9em}
  .catRow{grid-template-columns:1fr auto 7.6em;gap:.7em}
 }
 @media(max-width:740px),(max-width:950px) and (orientation:portrait){
@@ -1054,7 +1065,7 @@ body.still #stage{transition:none}
  .noteTabs{display:grid;grid-template-columns:1fr 1fr}.noteTabs button{font-size:.88em}
  .newCase .metaRow{font-size:.8em;flex-wrap:wrap;margin:.75em 0 .4em}
  #noteText{font-size:1.24em;min-height:0}
- .factGrid{grid-template-columns:1fr;gap:0}.fact{font-size:.95em}
+ .fhirPair{grid-template-columns:minmax(0,1fr);min-height:0}.jsonFile pre{font-size:12px;flex:none;min-height:0;max-height:19em}
  .noteCard{align-items:flex-start;min-height:0}
  .benchHead{display:none}
  .benchRow{grid-template-columns:1fr auto auto;gap:.35em 1em;padding:.7em .55em}
@@ -1114,13 +1125,13 @@ body.still #stage{transition:none}
 <div class="sideInfo">
 <div class="kicker">Own project · Synthetic clinical notes</div>
 <h2 id="tp">How do I keep a model from guessing?</h2>
-<p>The model only picks facts out of a note, and for each one it has to show the words it relied on. What those facts mean for the patient is decided by clinical rules.</p>
+<p>The model only picks facts out of a note, and for each one it has to show the words it relied on. The facts become FHIR resources, and clinical rules decide what they mean for the patient.</p>
 </div>
 <div class="sideDemo">
 <div class="tabs noteTabs" role="group" aria-label="Choose a note"><button data-note="0">Stopped tablets</button><button data-note="1">Ruled out</button><button data-note="2">Family history</button><button data-note="3">In Ukrainian</button></div>
 <div class="metaRow"><span id="noteWho"></span><span>Read by Claude Haiku 5.5</span></div>
 <blockquote id="noteText"></blockquote>
-<div id="noteFacts" class="factGrid" role="group" aria-label="Facts found in the note"></div>
+<div class="fhirPair"><div id="noteFacts" class="resList" role="group" aria-label="FHIR resources made from the note"></div><div id="noteFile" class="jsonFile" aria-live="polite"></div></div>
 <div id="noteCard" class="noteCard" aria-live="polite"></div>
 </div>
 <div class="pack"><span>If the words aren’t in the note, the fact is dropped.</span><button class="textBtn" data-modal="pipeline">How it works <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><use href="#iarrow"/></svg></button></div>
@@ -1490,8 +1501,39 @@ function showGain(day,animate=true){
 /* ---- Slides for GreenM (23 Dec 2026): a note reader, a comparison of models and a catalog ----
    The notes, the facts, the quotes and the decisions are the real answers of the models, taken from the evaluation run. */
 const FACTS=[['atrial_fibrillation','Atrial fibrillation'],['oral_anticoagulant','Blood thinner'],['stroke_tia_thromboembolism','Stroke or TIA'],['diabetes','Diabetes'],['hypertension','High blood pressure'],['heart_failure','Heart failure'],['vascular_disease','Vascular disease']];
-const readNotes=[{"age":77,"text":"AF. Rivaroxaban was discontinued after a fall in September. History of TIA (2022).","facts":{"atrial_fibrillation":[1,"AF"],"stroke_tia_thromboembolism":[1,"History of TIA (2022)"],"oral_anticoagulant":[0,"Rivaroxaban was discontinued"]},"card":["warning","Warning","The stroke risk score is 4, and the patient no longer takes a blood thinner. The card recommends one."]},{"age":58,"text":"Paroxysmal AF. Admitted to rule out TIA; MRI and carotid Doppler normal, TIA excluded. Type 1 diabetes since childhood.","facts":{"atrial_fibrillation":[1,"Paroxysmal AF"],"diabetes":[1,"Type 1 diabetes since childhood"],"stroke_tia_thromboembolism":[0,"TIA excluded"]},"card":["info","For your information","The stroke risk score is 1. The card suggests considering a blood thinner."]},{"age":60,"text":"Persistent AF. Father died of a stroke at 70. Mother has type 2 diabetes. No personal history of vascular disease.","facts":{"atrial_fibrillation":[1,"Persistent AF"],"vascular_disease":[0,"No personal history of vascular disease"]},"card":["none","No card","The stroke risk score is 0. What happened to the parents is not counted as the patient’s own."]},{"age":74,"text":"ФП. В анамнезі ГПМК за ішемічним типом (2019). Варфарин відмінено через кровотечу.","facts":{"atrial_fibrillation":[1,"ФП"],"stroke_tia_thromboembolism":[1,"В анамнезі ГПМК за ішемічним типом (2019)"],"oral_anticoagulant":[0,"Варфарин відмінено через кровотечу"]},"card":["warning","Warning","The stroke risk score is 3, and warfarin was stopped because of bleeding. A doctor has to weigh both."],"lang":"uk"}];
+const readNotes=[{"age":77,"text":"AF. Rivaroxaban was discontinued after a fall in September. History of TIA (2022).","facts":{"atrial_fibrillation":[1,"AF"],"stroke_tia_thromboembolism":[1,"History of TIA (2022)"],"oral_anticoagulant":[0,"Rivaroxaban was discontinued"]},"card":["warning","Warning","The stroke risk score is 4, and the patient no longer takes a blood thinner. The card recommends one."],"fhir":{"resourceType":"Bundle","type":"collection","entry":[{"resource":{"resourceType":"Patient","id":"demo","birthDate":"1949-06-30"}},{"resource":{"resourceType":"Condition","id":"note-atrial-fibrillation","clinicalStatus":{"coding":[{"system":"http://terminology.hl7.org/CodeSystem/condition-clinical","code":"active"}]},"verificationStatus":{"coding":[{"system":"http://terminology.hl7.org/CodeSystem/condition-ver-status","code":"unconfirmed"}]},"code":{"coding":[{"system":"http://snomed.info/sct","code":"49436004","display":"Atrial fibrillation"}]},"subject":{"reference":"Patient/demo"},"note":[{"text":"Quote: “AF”"}]}},{"resource":{"resourceType":"MedicationRequest","id":"note-oral-anticoagulant","status":"stopped","intent":"plan","reportedBoolean":true,"medicationCodeableConcept":{"coding":[{"system":"http://www.whocc.no/atc","code":"B01AF01","display":"rivaroxaban"}]},"subject":{"reference":"Patient/demo"},"note":[{"text":"Quote: “Rivaroxaban was discontinued”"}]}},{"resource":{"resourceType":"Condition","id":"note-stroke-tia-thromboembolism","clinicalStatus":{"coding":[{"system":"http://terminology.hl7.org/CodeSystem/condition-clinical","code":"active"}]},"verificationStatus":{"coding":[{"system":"http://terminology.hl7.org/CodeSystem/condition-ver-status","code":"unconfirmed"}]},"code":{"coding":[{"system":"http://snomed.info/sct","code":"230690007","display":"Cerebrovascular accident"}]},"subject":{"reference":"Patient/demo"},"note":[{"text":"Quote: “History of TIA (2022)”"}]}}]},"look":2},{"age":58,"text":"Paroxysmal AF. Admitted to rule out TIA; MRI and carotid Doppler normal, TIA excluded. Type 1 diabetes since childhood.","facts":{"atrial_fibrillation":[1,"Paroxysmal AF"],"diabetes":[1,"Type 1 diabetes since childhood"],"stroke_tia_thromboembolism":[0,"TIA excluded"]},"card":["info","For your information","The stroke risk score is 1. The card suggests considering a blood thinner."],"fhir":{"resourceType":"Bundle","type":"collection","entry":[{"resource":{"resourceType":"Patient","id":"demo","birthDate":"1968-04-21"}},{"resource":{"resourceType":"Condition","id":"note-atrial-fibrillation","clinicalStatus":{"coding":[{"system":"http://terminology.hl7.org/CodeSystem/condition-clinical","code":"active"}]},"verificationStatus":{"coding":[{"system":"http://terminology.hl7.org/CodeSystem/condition-ver-status","code":"unconfirmed"}]},"code":{"coding":[{"system":"http://snomed.info/sct","code":"49436004","display":"Atrial fibrillation"}]},"subject":{"reference":"Patient/demo"},"note":[{"text":"Quote: “Paroxysmal AF”"}]}},{"resource":{"resourceType":"Condition","id":"note-stroke-tia-thromboembolism","clinicalStatus":{"coding":[{"system":"http://terminology.hl7.org/CodeSystem/condition-clinical","code":"active"}]},"verificationStatus":{"coding":[{"system":"http://terminology.hl7.org/CodeSystem/condition-ver-status","code":"refuted"}]},"code":{"coding":[{"system":"http://snomed.info/sct","code":"230690007","display":"Cerebrovascular accident"}]},"subject":{"reference":"Patient/demo"},"note":[{"text":"Quote: “TIA excluded”"}]}},{"resource":{"resourceType":"Condition","id":"note-diabetes","clinicalStatus":{"coding":[{"system":"http://terminology.hl7.org/CodeSystem/condition-clinical","code":"active"}]},"verificationStatus":{"coding":[{"system":"http://terminology.hl7.org/CodeSystem/condition-ver-status","code":"unconfirmed"}]},"code":{"coding":[{"system":"http://snomed.info/sct","code":"73211009","display":"Diabetes mellitus"}]},"subject":{"reference":"Patient/demo"},"note":[{"text":"Quote: “Type 1 diabetes since childhood”"}]}}]},"look":2},{"age":60,"text":"Persistent AF. Father died of a stroke at 70. Mother has type 2 diabetes. No personal history of vascular disease.","facts":{"atrial_fibrillation":[1,"Persistent AF"],"vascular_disease":[0,"No personal history of vascular disease"]},"card":["none","No card","The stroke risk score is 0. What happened to the parents is not counted as the patient’s own."],"fhir":{"resourceType":"Bundle","type":"collection","entry":[{"resource":{"resourceType":"Patient","id":"demo","birthDate":"1966-08-15"}},{"resource":{"resourceType":"Condition","id":"note-atrial-fibrillation","clinicalStatus":{"coding":[{"system":"http://terminology.hl7.org/CodeSystem/condition-clinical","code":"active"}]},"verificationStatus":{"coding":[{"system":"http://terminology.hl7.org/CodeSystem/condition-ver-status","code":"unconfirmed"}]},"code":{"coding":[{"system":"http://snomed.info/sct","code":"49436004","display":"Atrial fibrillation"}]},"subject":{"reference":"Patient/demo"},"note":[{"text":"Quote: “Persistent AF”"}]}},{"resource":{"resourceType":"Condition","id":"note-vascular-disease","clinicalStatus":{"coding":[{"system":"http://terminology.hl7.org/CodeSystem/condition-clinical","code":"active"}]},"verificationStatus":{"coding":[{"system":"http://terminology.hl7.org/CodeSystem/condition-ver-status","code":"refuted"}]},"code":{"coding":[{"system":"http://snomed.info/sct","code":"53741008","display":"Coronary arteriosclerosis"}]},"subject":{"reference":"Patient/demo"},"note":[{"text":"Quote: “No personal history of vascular disease”"}]}}]},"look":1},{"age":74,"text":"ФП. В анамнезі ГПМК за ішемічним типом (2019). Варфарин відмінено через кровотечу.","facts":{"atrial_fibrillation":[1,"ФП"],"stroke_tia_thromboembolism":[1,"В анамнезі ГПМК за ішемічним типом (2019)"],"oral_anticoagulant":[0,"Варфарин відмінено через кровотечу"]},"card":["warning","Warning","The stroke risk score is 3, and warfarin was stopped because of bleeding. A doctor has to weigh both."],"fhir":{"resourceType":"Bundle","type":"collection","entry":[{"resource":{"resourceType":"Patient","id":"demo","birthDate":"1952-09-14"}},{"resource":{"resourceType":"Condition","id":"note-atrial-fibrillation","clinicalStatus":{"coding":[{"system":"http://terminology.hl7.org/CodeSystem/condition-clinical","code":"active"}]},"verificationStatus":{"coding":[{"system":"http://terminology.hl7.org/CodeSystem/condition-ver-status","code":"unconfirmed"}]},"code":{"coding":[{"system":"http://snomed.info/sct","code":"49436004","display":"Atrial fibrillation"}]},"subject":{"reference":"Patient/demo"},"note":[{"text":"Quote: “ФП”"}]}},{"resource":{"resourceType":"MedicationRequest","id":"note-oral-anticoagulant","status":"stopped","intent":"plan","reportedBoolean":true,"medicationCodeableConcept":{"coding":[{"system":"http://www.whocc.no/atc","code":"B01AA03","display":"warfarin"}]},"subject":{"reference":"Patient/demo"},"note":[{"text":"Quote: “Варфарин відмінено через кровотечу”"}]}},{"resource":{"resourceType":"Condition","id":"note-stroke-tia-thromboembolism","clinicalStatus":{"coding":[{"system":"http://terminology.hl7.org/CodeSystem/condition-clinical","code":"active"}]},"verificationStatus":{"coding":[{"system":"http://terminology.hl7.org/CodeSystem/condition-ver-status","code":"unconfirmed"}]},"code":{"coding":[{"system":"http://snomed.info/sct","code":"230690007","display":"Cerebrovascular accident"}]},"subject":{"reference":"Patient/demo"},"note":[{"text":"Quote: “В анамнезі ГПМК за ішемічним типом (2019)”"}]}}]},"look":2,"lang":"uk"}];
 const readers=[{"name":"Text rules","wrong":[13],"facts":163,"price":"free","head":"One wrong decision","quote":"No known history of heart attack, angina, peripheral arterial disease, <em>diabetes or stroke</em>.","say":"In these rules a “no” reaches eight words ahead. The list is longer than that, so diabetes and stroke counted as real and the card turned into a warning.","pr":["0.96","1.00","1.00","0.74"]},{"name":"Haiku 5.5","wrong":[],"facts":167,"price":"1×","head":"All decisions right","quote":"AF. On aspirin 75 mg <em>only</em>.","say":"It took “only” to mean no blood thinner, while the label says the note doesn’t tell. The decision is the same, so I’d question the label before the model.","pr":["1.00","1.00","0.95","1.00"]},{"name":"Sonnet 5.6","wrong":[],"facts":168,"price":"20×","head":"All decisions and facts right","quote":"","say":"It agrees with every label. On notes this easy I can’t tell whether it would earn its price.","pr":["1.00","1.00","1.00","1.00"]},{"name":"Opus 5.6","wrong":[],"facts":167,"price":"40×","head":"All decisions right","quote":"AF. On aspirin 75 mg <em>only</em>.","say":"The same disagreement as Haiku’s, about the same word. When two models read it one way, the label needs a second look.","pr":["1.00","1.00","0.95","1.00"]}];
+// a FHIR resource as a small file: short objects stay on one line, long system addresses run off to the right
+const jsonFlat=v=>Array.isArray(v)?'['+v.map(jsonFlat).join(', ')+']':v&&typeof v==='object'?'{ '+Object.entries(v).sort(([a],[b])=>(a==='system')-(b==='system')).map(([k,x])=>`"${k}": ${jsonFlat(x)}`).join(', ')+' }':JSON.stringify(v);
+function jsonLay(v,pad=0,lead=0){
+ const flat=jsonFlat(v);
+ if(v===null||typeof v!=='object'||(pad||lead)&&pad+lead+flat.replace(/"system": "[^"]*"/,'').length<=52)return flat;
+ if(Array.isArray(v)&&v.length===1)return '['+jsonLay(v[0],pad,lead+1)+']';
+ const keys=Object.entries(v).sort(([a],[b])=>(a==='system')-(b==='system'));
+ if(!Array.isArray(v)&&keys.length===1&&lead&&typeof keys[0][1]==='object')return `{ "${keys[0][0]}": ${jsonLay(keys[0][1],pad,lead+keys[0][0].length+6)} }`;
+ const gap=' '.repeat(pad),rows=[];
+ (Array.isArray(v)?v.map(x=>jsonLay(x,pad+2,1)):keys.map(([k,x])=>`"${k}": ${jsonLay(x,pad+2,k.length+4)}`)).forEach(r=>{
+  const last=rows[rows.length-1]; // inside a code, short pairs share a line
+  if(lead&&last&&pad+4+last.length+r.length<=49&&!/\n/.test(last+r))rows[rows.length-1]=last+', '+r;else rows.push(r)
+ });
+ return (Array.isArray(v)?'[':'{')+'\n'+rows.map(r=>gap+'  '+r).join(',\n')+'\n'+gap+(Array.isArray(v)?']':'}')
+}
+const jsonHtml=(v,strong)=>jsonLay(v).split('\n').map(line=>`<span class="ln${strong.test(line)?' key':''}">`+line.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"(?:[^"\\]|\\.)*"(\s*:)?/g,(m,colon)=>colon?`<i>${m.slice(0,-colon.length)}</i>${colon}`:`<b>${m}</b>`)+'</span>').join('');
+const capital=s=>s.charAt(0).toUpperCase()+s.slice(1);
+function resourceRow(res,age){
+ if(res.resourceType==='Patient')return {name:'Date of birth',state:'known',tone:'yes',strong:/"birthDate"/};
+ const key=res.id.replace('note-','').replace(/-/g,'_');
+ if(res.resourceType==='MedicationRequest')return {key,name:capital(res.medicationCodeableConcept.coding[0].display),state:res.status,tone:res.status==='active'?'yes':'no',strong:/"status"/};
+ const denied=res.verificationStatus.coding[0].code==='refuted';
+ return {key,name:FACTS.find(f=>f[0]===key)[1],state:denied?'denied':'stated',tone:denied?'no':'yes',strong:/"code": "(refuted|unconfirmed)"/}
+}
+function pickResource(i,animate=true){
+ const r=readNotes[st.note],res=r.fhir.entry[i].resource,row=resourceRow(res,r.age);
+ mark('res',i);
+ $('noteFile').innerHTML=`<div class="fileTab">${icon('doc')}<span>${res.resourceType}.json</span><a download="fhir-note-${st.note+1}.json" href="data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify(r.fhir,null,2))}" title="Save the whole record as a JSON file">${icon('download')}<span>All ${r.fhir.entry.length}</span></a></div><pre tabindex="0" aria-label="FHIR ${res.resourceType} as JSON">${jsonHtml(res,row.strong)}</pre>`;
+ all('#noteText mark').forEach(m=>{m.classList.remove('hit');if(animate&&m.dataset.quote===row.key){void m.offsetWidth;m.classList.add('hit')}});
+ if(animate)animateOnce($('noteFile').querySelector('pre'))
+}
 function showNote(n,animate=true){
  st.note=n;mark('note',n);
  const r=readNotes[n];
@@ -1501,17 +1543,14 @@ function showNote(n,animate=true){
  $('noteText').innerHTML=html+r.text.slice(from);
  $('noteText').lang=r.lang||'en';
  $('noteWho').textContent=`Fictional patient · ${r.age} years, from the record`;
- $('noteFacts').innerHTML=FACTS.map(([key,label])=>{
-  const f=r.facts[key];
-  return f?`<button data-fact="${key}" class="fact ${f[0]?'yes':'no'}" title="Show it in the note"><span>${label}</span><b>${f[0]?'yes':'no'}</b></button>`:`<div class="fact none"><span>${label}</span><b>not stated</b></div>`
- }).join('');
+ $('noteFacts').innerHTML=r.fhir.entry.map(({resource:res},i)=>{
+  const row=resourceRow(res,r.age);
+  return `<button data-res="${i}"${row.key?` data-fact="${row.key}"`:''} class="res ${row.tone}" title="Show the resource and its words in the note"><small>${res.resourceType}</small><span>${row.name}</span><b>${row.state}</b></button>`
+ }).join('')+`<p class="notStated">Not in the note: ${FACTS.filter(([key])=>!r.facts[key]).map(([,label])=>label.charAt(0).toLowerCase()+label.slice(1)).join(', ')}</p>`;
+ pickResource(r.look,false);
  $('noteCard').className='noteCard '+r.card[0];
  $('noteCard').innerHTML=`<span class="cardHex">${icon(r.card[0]==='none'?'check':'flags')}</span><div><h3>${r.card[1]}</h3><p>${r.card[2]}</p></div>`;
  if(animate){animateOnce($('noteText'));animateOnce($('noteFacts'));animateOnce($('noteCard'))}
-}
-function pointFact(key){
- all('#noteText mark').forEach(m=>{m.classList.remove('hit');if(m.dataset.quote===key){void m.offsetWidth;m.classList.add('hit')}});
- all('[data-fact]').forEach(b=>b.classList.toggle('on',b.dataset.fact===key))
 }
 function drawReaders(){
  const row=(r,i)=>`<button class="benchRow" data-reader="${i}"><b>${r.name}</b><span class="dots24" role="img" aria-label="${24-r.wrong.length} of 24 decisions right">${Array.from({length:24},(_,k)=>`<i${r.wrong.includes(k)?' class="miss"':''}></i>`).join('')}</span><span class="right24">${24-r.wrong.length} of 24</span><span class="factsRight">${r.facts} of 168</span><span class="price">${r.price}</span></button>`;
@@ -1567,7 +1606,7 @@ const notes={
  pipeline:['How the pipeline works',[
  ['A fixed form to fill in','The Claude API has to answer in a set format: seven facts, each stated, denied or not mentioned. There is no room to add anything else.'],
  ['A check on every quote','A quote that isn’t in the note, word for word, takes its fact down with it.'],
- ['The same rules as for coded data','Facts from text become FHIR resources, so the CQL rules treat them like any other record and work out the stroke risk.'],
+ ['The same rules as for coded data','A fact from the text becomes a FHIR resource: a diagnosis is a Condition, a drug is a MedicationRequest. The quote travels with it, and the CQL rules treat it like any other record.'],
  ['A test set behind it','The labelled notes are read again after every change. If a decision gets worse, the change doesn’t go in.'],
  ['What it is','My own project in TypeScript, built with Claude Code. The notes are synthetic, and it is not for clinical use.']
  ]],
@@ -2196,7 +2235,7 @@ function runTour(now){
  const T=elapsed,C=TOUR.cue,changed=i!==st.slide;
  if(changed)slideTo(i,true);
  if(i===1){const n=T<C.job?1:3;if(n!==st.job)showJob(n,!changed)}
- if(i===PIPE&&(st.note!==0))showNote(0,!changed);
+ if(i===PIPE&&(changed||st.note!==0))showNote(0,!changed);
  if(i===EVALS){const n=T<C.rules?1:T<C.cheap?0:1;if(st.reader!==n)showReader(n,!changed)}
  if(i===CATALOG){const n=T<C.person?0:1;if(st.cat!==n||st.limit!==85||st.item!==1){st.cat=n;st.limit=85;st.item=1;showCatalog(!changed)}}
  if(i===GAIN){const n=T<C.day8?7:T<C.day10?8:10;if(st.gday!==n)showGain(n,!changed)}
@@ -2268,7 +2307,7 @@ document.addEventListener('click',e=>{
  if(d.gday!=null)showGain(+d.gday);
  if(d.unit!=null)showUnit(+d.unit);
  if(d.note!=null)showNote(+d.note);
- if(d.fact)pointFact(d.fact);
+ if(d.res!=null)pickResource(+d.res);
  if(d.reader!=null)showReader(+d.reader);
  if(d.cat!=null){st.cat=+d.cat;showCatalog()}
  if(d.item!=null)pickItem(+d.item)
